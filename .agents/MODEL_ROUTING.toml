@@ -10,7 +10,7 @@ speed = "normal"
 fallback_behavior = "Use the closest available model in the same cost/capability class when an exact model is not exposed by the current Codex runtime."
 
 [roles.main_orchestrator]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "high"
 use_for = [
   "task decomposition",
@@ -18,7 +18,7 @@ use_for = [
   "integration judgment",
   "final user summary",
 ]
-notes = "Planning and coordination use this route; implementation uses standard_worker (GPT-6.1 Sol, high reasoning)."
+notes = "Planning and coordination use this route; implementation uses standard_worker (GPT-6.2 Sol, high reasoning)."
 
 [roles.cheap_explorer]
 model = "gpt-5.6-luna"
@@ -45,7 +45,7 @@ use_for = [
 ]
 
 [roles.standard_worker]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "high"
 use_for = [
   "scoped implementation",
@@ -55,17 +55,17 @@ use_for = [
 ]
 
 [roles.code_reviewer]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "xhigh"
 use_for = [
   "PR review",
   "changed-file risk review",
   "production-impacting bug search",
 ]
-notes = "Use GPT-6.1 Sol on extra-high (xhigh) reasoning for review work. If Sol is unavailable, use the closest available review-capable model and mention the fallback."
+notes = "Use GPT-6.2 Sol on extra-high (xhigh) reasoning for review work. If Sol is unavailable, use the closest available review-capable model and mention the fallback."
 
 [roles.cleanup_reviewer]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "xhigh"
 use_for = [
   "cleanup checklist within the code_reviewer pass",
@@ -74,7 +74,7 @@ use_for = [
 notes = "For PRs, include cleanup in the single code_reviewer pass; do not run an additional model review."
 
 [roles.deep_specialist]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "high"
 use_for = [
   "architecture planning",
@@ -87,7 +87,7 @@ use_for = [
 notes = "Deep planning and implementation use Sol/high; use standard_worker for scoped implementation."
 
 [roles.deep_max]
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 reasoning = "high"
 use_for = [
   "rare ambiguous architecture decisions",
